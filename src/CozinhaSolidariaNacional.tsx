@@ -33,13 +33,18 @@ const CozinhaSolidariaNacional = () => {
             >
             {/* 1. TÍTULO */}
             <h1 
-                className="text-3xl md:text-5xl font-bold mb-12 text-center uppercase tracking-tight"
+                className={`
+                    text-3xl md:text-4xl font-bold mb-12
+                    text-center uppercase tracking-tight
+                `}
                 style={{ 
                     color: '#0159A1',
-                    lineHeight: '1.5' /* 👈 Linha adicionada para controlar o espaçamento entre as linhas */
+                    lineHeight: '1.5'
                 }}
             >
-                Programa Cozinha Solidaria Nacional
+                Programa
+                <br />
+                <span className="md:whitespace-nowrap">Cozinha Solidaria Nacional</span>
             </h1>
 
             {/* 2. LOGO PRINCIPAL */}
@@ -123,35 +128,217 @@ const CozinhaSolidariaNacional = () => {
                         boxShadow: 'inset 0 0 25px 2px #0159A1'
                     }}
                 >
-                    {/* 📄 LINHA DO TERMO AJUSTADA COM O ÍCONE DO PDF */}
+
+                    {/* 📄 TERMO AJUSTADO COM O ÍCONE DO PDF */}
                     <div className="flex items-center gap-3 wrap">
                         <p className="text-xl font-bold text-[#0159A1] m-0">
                             <a 
-                            href="/arquivos/SEI 16158512 - Termo de Colaboração 968936.pdf"
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="hover:underline cursor-pointer"
-                            title="Visualizar PDF do Termo de Colaboração"
+                                href="/arquivos/Termo_Aditivo_19599381_SEI_19599381_TC_968936.pdf"
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="hover:underline cursor-pointer"
+                                title="Visualizar PDF do Termo de Colaboração"
                             >
-                            Termo de colaboração nº 968936/2024
+                                4º Termo de Aditivo - TC 968936/2024
                             </a>
                         </p>
                         <a 
-                            href="/arquivos/SEI 16158512 - Termo de Colaboração 968936.pdf"
+                            href="/arquivos/Termo_Aditivo_19599381_SEI_19599381_TC_968936.pdf"
                             target="_blank" 
                             rel="noopener noreferrer"
                             className="inline-flex"
                             title="Visualizar PDF do Termo de Colaboração"
                         >
                             <FaFilePdf 
-                            size={24} 
-                            className="text-red-500 hover:text-red-600 cursor-pointer drop-shadow-sm mt-0.5 transition-colors duration-200" 
+                                size={24} 
+                                className="text-red-500 hover:text-red-600 cursor-pointer drop-shadow-sm mt-0.5 transition-colors duration-200" 
                             />
                         </a>
                     </div>
-                    <p className="text-lg text-gray-700">
-                        <strong>Período de execução:</strong> 22/11/2024 à 31/08/2026
-                    </p>
+
+                    {/* 👇 OS PARÁGRAFOS NESTA DIV COM space-y-1.5 e (pl-6) */}
+                    <div className="space-y-1.5 pl-6">
+
+                        {/* 📄 TA ÍCONE DO PDF NO TAMANHO E COR DO TEXTO */}
+                        <div className="flex items-center gap-2">
+                            <p className="text-base text-gray-700 m-0">
+                                <a 
+                                    href="/arquivos/SESAN__Plano_de_Trabalho_SEI_19566907_TC_968936.pdf"
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    className="hover:underline cursor-pointer"
+                                    title="Visualizar PDF do Plano de Trabalho"
+                                >
+                                    <strong>Plano de Trabalho</strong>
+                                </a>
+                            </p>
+                            <a 
+                                href="/arquivos/SESAN__Plano_de_Trabalho_SEI_19566907_TC_968936.pdf"
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="inline-flex"
+                                title="Visualizar PDF do Plano de Trabalho"
+                            >
+                                <FaFilePdf 
+                                    size={20} 
+                                    className="text-red-500 hover:text-red-600 cursor-pointer drop-shadow-sm transition-colors duration-200" 
+                                />
+                            </a>
+                        </div>
+
+                        {/* 📄 TA ÍCONE DO PDF NO TAMANHO E COR DO TEXTO */}
+                        <div className="flex items-center gap-2">
+                            <p className="text-base text-gray-700 m-0">
+                                <a 
+                                    href="/arquivos/Publicacao_19616310_DOU_23.11.2026.pdf"
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    className="hover:underline cursor-pointer"
+                                    title="Visualizar PDF do Extrato de Termo de Aditivo"
+                                >
+                                    <strong>Extrato de Termo de Aditivo</strong>
+                                </a>
+                            </p>
+                            <a 
+                                href="/arquivos/Publicacao_19616310_DOU_23.11.2026.pdf"
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="inline-flex"
+                                title="Visualizar PDF do Extrato de Termo de Aditivo"
+                            >
+                                <FaFilePdf 
+                                    size={20} 
+                                    className="text-red-500 hover:text-red-600 cursor-pointer drop-shadow-sm transition-colors duration-200" 
+                                />
+                            </a>
+                        </div>
+
+                        <p className="text-base text-gray-700">
+                            <strong>Período de Execução:</strong> 22/11/2024 à 28/02/2027
+                        </p>
+                        <p className="text-base text-gray-700">
+                            <strong>Data de Assinatura do Instrumento:</strong> 22/11/2024
+                        </p>
+                        <p className="text-base text-gray-700">
+                            <strong>Valor Total da Parceria:</strong> R$ 5.326.963,69
+                        </p>
+                        <p className="text-base font-bold text-[#0159A1] pt-4">
+                            Valores Efetivamente Liberados pelo MDS:
+                        </p>
+
+                        {/* 📊 TABELA DE PARCELAS LIBERADAS PELO MDS */}
+                        <div className="overflow-x-auto rounded-xl border border-blue-200 shadow-sm my-3 mr-6">
+                            <table className="w-full text-center border-collapse text-base">
+                                <thead>
+                                    <tr style={{ backgroundColor: '#0159A1', color: '#ffffff' }} className="divide-x divide-blue-200">
+                                        <th className="py-2.5 px-4 font-bold whitespace-nowrap">1ª Parcela: 09/12/2024</th>
+                                        <th className="py-2.5 px-4 font-bold whitespace-nowrap">2ª Parcela: 31/12/2024</th>
+                                        <th className="py-2.5 px-4 font-bold whitespace-nowrap">3ª Parcela: 28/08/2024</th>
+                                        <th className="py-2.5 px-4 font-bold whitespace-nowrap">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="text-gray-700">
+                                    <tr className="bg-white">
+                                        <td className="py-2.5 px-4 whitespace-nowrap border-r border-blue-200">R$ 2.254.917,70</td>
+                                        <td className="py-2.5 px-4 whitespace-nowrap border-r border-blue-200">R$ 1.691.188,28</td>
+                                        <td className="py-2.5 px-4 whitespace-nowrap border-r border-blue-200">R$ 1.380.857,71</td>
+                                        <td className="py-2.5 px-4 font-bold text-[#0159A1] whitespace-nowrap">R$ 5.326.963,69</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p className="text-base text-gray-700  pt-4">
+                            <strong>Situação da Prestação de Contas da Parceria:</strong> Plano de Trabalho / Termo de Referência em Execução 
+                        </p>
+                    </div>
+
+                    {/* 📊 SUB-BLOCO: EQUIPE DE TRABALHO DA ENTIDADE GESTORA */}
+                    <div className="pt-4 space-y-1.5">
+                        <p className="text-base font-bold text-[#0159A1] ml-6">
+                            Equipe de Trabalho da Entidade Gestora
+                        </p>
+
+                        {/* 📊 TABELA DE EQUIPE E REMUNERAÇÃO */}
+                        <div className="overflow-x-auto rounded-xl border border-blue-200 shadow-sm mx-6">
+                            <table className="w-full text-left border-collapse text-base">
+                                <thead>
+                                    <tr style={{ backgroundColor: '#0159A1', color: '#ffffff' }}>
+                                        <th className="py-3 px-4 font-bold">Tipo de Profissional</th>
+                                        <th className="py-3 px-4 font-bold text-right">Remuneração Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-blue-100 text-gray-700">
+                                    <tr className="odd:bg-white even:bg-blue-50/70">
+                                        <td className="py-2.5 px-4">Analista Administrativo</td>
+                                        <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 55.800,00</td>
+                                    </tr>
+                                    <tr className="odd:bg-white even:bg-blue-50/70">
+                                        <td className="py-2.5 px-4">Analista de Comunicação</td>
+                                        <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 58.500,00</td>
+                                    </tr>
+                                    <tr className="odd:bg-white even:bg-blue-50/70">
+                                        <td className="py-2.5 px-4">Articulador Social I</td>
+                                        <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 55.800,00</td>
+                                    </tr>
+                                    <tr className="odd:bg-white even:bg-blue-50/70">
+                                        <td className="py-2.5 px-4">Articulador Social II</td>
+                                        <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 52.700,00</td>
+                                    </tr>
+                                    <tr className="odd:bg-white even:bg-blue-50/70">
+                                        <td className="py-2.5 px-4">Articulador Social III</td>
+                                        <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 34.100,00</td>
+                                    </tr>
+                                    <tr className="odd:bg-white even:bg-blue-50/70">
+                                        <td className="py-2.5 px-4">Assessoria Contábil para Assistência Jurídica</td>
+                                        <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 18.000,00</td>
+                                    </tr>
+                                    <tr className="odd:bg-white even:bg-blue-50/70">
+                                        <td className="py-2.5 px-4">Assessoria de Comunicação do Projeto para Design Gráfico</td>
+                                        <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 32.500,00</td>
+                                    </tr>
+                                    <tr className="odd:bg-white even:bg-blue-50/70">
+                                        <td className="py-2.5 px-4">Auxiliar Serviços Gerais</td>
+                                        <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 21.450,00</td>
+                                    </tr>
+                                    <tr className="odd:bg-white even:bg-blue-50/70">
+                                        <td className="py-2.5 px-4">Coordenador Executivo</td>
+                                        <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 67.500,00</td>
+                                    </tr>
+                                    <tr className="odd:bg-white even:bg-blue-50/70">
+                                        <td className="py-2.5 px-4">Coordenador Pedagógico</td>
+                                        <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 17.500,00</td>
+                                    </tr>
+                                    <tr className="odd:bg-white even:bg-blue-50/70">
+                                        <td className="py-2.5 px-4">Oficineiros</td>
+                                        <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 20.000,00</td>
+                                    </tr>
+                                    <tr className="odd:bg-white even:bg-blue-50/70">
+                                        <td className="py-2.5 px-4">Técnico em Nutrição</td>
+                                        <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 38.500,00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    {/* 🏛️ SUB-BLOCO: IDENTIFICAÇÃO DA PARCERIA */}
+                    <div className="pt-4 space-y-1.5 pl-6">
+                        <p className="text-base font-bold text-[#0159A1]">
+                            Identificação da Parceria
+                        </p>
+                        <div className="space-y-1.5">
+                            <p className="text-base text-gray-700">
+                                <strong>Organização da Sociedade Civil:</strong> Movimento Organizacional Vencer, Educar e Realizar – MOVER
+                            </p>
+                            <p className="text-base text-gray-700">
+                                <strong>CNPJ Nº:</strong> 10.935.841/0001-44 — São Paulo / SP
+                            </p>
+                            <p className="text-base text-gray-700">
+                                <strong>Representante Legal:</strong> José Renato Mundes Varjão - Presidente
+                            </p>
+                        </div>
+                    </div>
 
                     <div className="pt-4 border-t border-blue-100">
                         <p className="text-sm font-bold uppercase text-gray-500 mb-2">
