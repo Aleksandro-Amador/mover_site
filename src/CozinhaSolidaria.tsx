@@ -79,34 +79,35 @@ const Marker: React.FC<MarkerProps> = ({ text }) => {
 const CozinhaSolidaria: React.FC = () => {
   const navigate = useNavigate();
 
-  // ✅ 2. BASE DE DADOS (Mantive as suas coordenadas)
-  const cozinhas = [
-    { id: 1, nome: 'Benvinda de Jesus', lat: -23.5855, lng: -46.5746 },
-    { id: 2, nome: 'Bom Prato (Barrinha)', lat: -21.1924, lng: -48.1642 },
-    { id: 3, nome: 'Comida para quem tem Fome', lat: -23.5358, lng: -46.5185 },
-    { id: 4, nome: 'Comunidade Cura', lat: -22.8465, lng: -47.2343 },
-    { id: 5, nome: 'Cozinha Assomary', lat: -22.3117, lng: -49.0234 },
-    { id: 6, nome: 'Cozinha da Infam', lat: -23.5312, lng: -46.4862 },
-    { id: 7, nome: 'Cozinha do Filzao', lat: -23.6668, lng: -46.6433 },
-    { id: 8, nome: 'Cozinha Escola Inst. PRAC', lat: -23.5015, lng: -46.3892 },
-    { id: 9, nome: 'Cozinha Exp. Lia Esperança', lat: -23.5932, lng: -46.7865 },
-    { id: 10, nome: 'Cozinha Família Povo de Rua', lat: -23.6425, lng: -46.7268 },
-    { id: 11, nome: 'Baiano Zé Firmino', lat: -23.7385, lng: -46.6667 },
-    { id: 12, nome: 'Cozinha Solidária Esperança', lat: -23.6265, lng: -46.4678 },
-    { id: 13, nome: 'Cozinha Solidária IRV', lat: -23.4542, lng: -46.6853 },
-    { id: 14, nome: 'Dona Lulu', lat: -23.5412, lng: -46.3985 },
-    { id: 15, nome: 'Fiel do Bem', lat: -23.7667, lng: -46.6974 },
-    { id: 16, nome: 'Grupo Ação Solidária', lat: -21.1645, lng: -47.8105 },
-    { id: 17, nome: 'Inst. Comunitário Divas', lat: -23.5332, lng: -46.4715 },
-    { id: 18, nome: 'Multiplicando os Alimentos', lat: -23.7412, lng: -46.6685 },
-    { id: 19, nome: 'Proj. Alimenta o Corpo', lat: -23.4912, lng: -46.3458 },
-    { id: 20, nome: 'Projeto em Nome da Fé', lat: -23.6642, lng: -46.7648 },
-    { id: 21, nome: 'ARTC - Recanto Tia Cecília', lat: -22.8432, lng: -47.2315 },
-    { id: 22, nome: 'Projeto Suprir', lat: -23.4565, lng: -46.6912 },
-    { id: 23, nome: 'Luz do Saber', lat: -23.5642, lng: -46.3875 },
-    { id: 24, nome: 'Cozinha Angel-Alice', lat: -23.5352, lng: -46.6185 },
-    { id: 25, nome: 'Cozinha Fé Obras', lat: -22.8354, lng: -47.2412 }
-  ];
+  // ✅ BASE ÚNICA UNIFICADA (Alimenta o Mapa e a Lista de Contatos)
+const cozinhas = [
+  { id: 1, codigo: 'CS019018', nome: 'ARTC - Associação Recanto Tia Cecília', end: 'Rua Elza Dalmolin Astolfi, 173 - Jardim Manchester', cidade: 'Sumaré - SP, 13178-383', tel: '(19) 99637-1476', lat: -22.8432, lng: -47.2315 },
+  { id: 2, codigo: 'CS018340', nome: 'Benvinda de Jesus', end: 'Rua das Giestas, 362 - Vila Bela', cidade: 'São Paulo - SP, 03202-000', tel: '(11) 95497-9928', lat: -23.5861, lng: -46.5732 },
+  { id: 3, codigo: 'CS018777', nome: 'Comunidade Cura', end: 'Rua Palmiro Novi, 297 - Residencial Ipiranga', cidade: 'Sumaré - SP, 13175-520', tel: '(19) 3832-1748', lat: -22.8465, lng: -47.2343 },
+  { id: 4, codigo: 'CS015453', nome: 'Cozinha Assomary (Bauru sem Fome)', end: 'Rua Antônio Alcazar N5-153, 5153 - Mary Dota', cidade: 'Bauru - SP, 17048-150', tel: '(14) 99182-4446', lat: -22.3117, lng: -49.0234 },
+  { id: 5, codigo: 'CS018522', nome: 'Cozinha da Infam', end: 'Praça Leonardo de Barros Carvalho / Praça Amadeu Lacerda, 807 - Vila Nhocuné', cidade: 'São Paulo - SP, 03563-110', tel: '(11) 2742-2163', lat: -23.5312, lng: -46.4862 },
+  { id: 6, codigo: 'CS015425', nome: 'Cozinha do Filzão', end: 'Rua Dr. Rafael Parisi, 348 - Americanópolis', cidade: 'São Paulo - SP, 04411-000', tel: '(11) 95917-1637', lat: -23.6668, lng: -46.6433 },
+  { id: 7, codigo: 'CS015938', nome: 'Cozinha Experimental Lia Esperança', end: "Rua da Caixa d'Água, 61 - Vila Nova Esperança", cidade: 'São Paulo - SP, 05158-490', tel: '(11) 99842-5187', lat: -23.4839, lng: -46.7574 },
+  { id: 8, codigo: 'CS018000', nome: 'Cozinha Família Povo de Rua', end: 'Rua Vila Caiz, 05 - Vila Nova das Belezas', cidade: 'São Paulo - SP, 05841-150', tel: '(11) 95422-8373', lat: -23.6425, lng: -46.7268 },
+  { id: 9, codigo: 'CS018847', nome: 'Cozinha Solidária Esperança', end: 'Rua Miguel Ferreira de Melo, 615 - Jardim Santo André', cidade: 'São Paulo - SP, 03932-080', tel: '(11) 94040-7640', lat: -23.6265, lng: -46.4678 },
+  { id: 10, codigo: 'CS014684', nome: 'Cozinha Solidária IRV', end: 'Rua Soror Maria Celeste, 140 - Parque São Luís', cidade: 'São Paulo - SP, 05121-010', tel: '(11) 99314-5525', lat: -23.4892, lng: -46.7385 },
+  { id: 11, codigo: 'CS019134', nome: 'Cozinha Solidária Luz do Saber', end: 'Rua Gregório Bogossian, 16 - Conj. Hab. Sítio Conceição', cidade: 'São Paulo - SP, 08474-410', tel: '(11) 9995-6685', lat: -23.5642, lng: -46.3875 },
+  { id: 12, codigo: 'CS020537', nome: 'Cozinha Solidária SHD', end: 'Rua dos Pinheiros, 105 - Jardim Basilicata', cidade: 'Sumaré - SP, 13171-600', tel: '(19) 97135-5968', lat: -22.8168, lng: -47.2745 },
+  { id: 13, codigo: 'CS017275', nome: 'Dona Lulu', end: 'Rua Professora Dina Rizzi, 488 - Jardim Aurora', cidade: 'São Paulo - SP, 08220-290', tel: '(11) 98665-8763', lat: -23.5415, lng: -46.4428 },
+  { id: 14, codigo: 'CS018571', nome: 'Fazer o Bem sem Olhar a Quem', end: 'Praça Eduardo Rudge, 40 - Pari', cidade: 'São Paulo - SP, 03028-020', tel: '(11) 97968-7395', lat: -23.5352, lng: -46.6185 },
+  { id: 15, codigo: 'CS017104', nome: 'Fiel do Bem', end: 'Rua Manuel Guilherme dos Reis, 480 - Parque Grajaú', cidade: 'São Paulo - SP, 04842-050', tel: '(11) 96104-8998', lat: -23.7667, lng: -46.6974 },
+  { id: 16, codigo: 'CS018574', nome: 'Grupo Ação Solidária', end: 'Rua Goiás, 768 - Campos Elíseos', cidade: 'Ribeirão Preto - SP, 14085-460', tel: '(16) 91564-826', lat: -21.1645, lng: -47.8105 },
+  { id: 17, codigo: 'CS019023', nome: 'Instituto Comunitário Divas em Ação', end: 'Rua José Giordano, 411 - Parque das Paineiras', cidade: 'São Paulo - SP, 05352-070', tel: '(11) 95222-6266', lat: -23.5684, lng: -46.7532 },
+  { id: 18, codigo: 'CS018252', nome: 'Instituto Projeto em Nome da Fé - IPENF', end: 'Rua Maria Silvina Tavares, 403 - Morro do Índio', cidade: 'São Paulo - SP, 05818-280', tel: '(11) 94016-3241', lat: -23.6642, lng: -46.7648 },
+  { id: 19, codigo: 'CS016403', nome: 'Multiplicando os Alimentos', end: 'Rua José Bento Cotolengo, 90 - Jd. das Imbuias', cidade: 'São Paulo - SP, 04829-000', tel: '(11) 9772-3584', lat: -23.7412, lng: -46.6685 },
+  { id: 20, codigo: 'CS016402', nome: 'Projeto Alimenta para o Corpo que Alegra a Alma', end: 'Rua Rio Grande do Sul, 354, Galpão A - Jardim Algarve', cidade: 'Itaquaquecetuba - SP, 08573-000', tel: '(11) 99234-9026', lat: -23.4912, lng: -46.3458 },
+  { id: 21, codigo: 'CS017139', nome: 'Projeto Fé & Obras', end: 'Rua Balbina Blumer Hoffman, 445 - Pq. Virgílio Viel', cidade: 'Sumaré - SP, 13178-441', tel: '(19) 99380-0999', lat: -22.8354, lng: -47.2412 }
+];
+
+// Divide automaticamente ao meio (11 na esquerda, 10 na direita)
+const meio = Math.ceil(cozinhas.length / 2);
+const colunaEsquerda = cozinhas.slice(0, meio);
+const colunaDireita = cozinhas.slice(meio);
 
   const defaultProps = {
     center: { lat: -22.5000, lng: -47.7000 }, // Centralizado na Capital SP
@@ -272,47 +273,20 @@ const CozinhaSolidaria: React.FC = () => {
           <p className="text-gray-500 font-medium">Endereços e Contatos Oficiais</p>
         </div>
 
-        {/* Aqui entra o Grid das Colunas (Esquerda 13 / Direita 12) */}
+        {/* Grid das Colunas alimentado pela base única */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12">
   
-          {/* ⬅️ COLUNA DA ESQUERDA (13 ITENS) */}
+          {/* ⬅️ COLUNA DA ESQUERDA */}
           <div className="flex flex-col gap-10">
-            {[
-              { nome: "Artc - Associação Recanto Tia Cecília", end: "Rua Elza Dalmolin Astolfi, 173 - Jardim Manchester", cidade: "Sumaré - SP, 13178-450", tel: "(19) 99637-1476" },
-              { nome: "Assomary", end: "R. Antônio Alcazar, 5153 - Centro", cidade: "Bauru - SP, 17026-030", tel: "(14) 99182-4446" },
-              { nome: "Baiano Zé Firmino", end: "R. Liberato Mendes, N° 251 - Jardim Sertaozinho", cidade: "São Paulo - SP, 04826-090", tel: "(11) 9817-6935" },
-              { nome: "Benvinda de Jesus", end: "R. das Giestas, 362 - Vila Bela", cidade: "São Paulo - SP, 03147-000", tel: "(11) 5497-9928" },
-              { nome: "Bom prato", end: "R. João Manoel de Lima, 981, Barrinha", cidade: "Barrinha - SP, 14860-000", tel: "(16) 9338-3017" },
-              { nome: "Comida para quem tem Fome", end: "R. Belchior de Godói, 142 - Vila Matilde", cidade: "São Paulo - SP, 03522-070", tel: "(11) 9603-9584" },
-              { nome: "Comunidade Cura", end: "R. Palmiro Novi, 297 - Parque Jatobá (Nova Veneza)", cidade: "Sumaré - SP, 13181-101", tel: "(19) 3832-1748" },
-              { nome: "Cozinha Angel", end: "Praça Eduardo Rudge, 40 - Pari", cidade: "São Paulo - SP, 03028-010", tel: "(11) 97891-3116" },
-              { nome: "Cozinha Da Infam", end: "Praça Leonardo de Barros Carvalho, 807 - Vila Nhocuné", cidade: "São Paulo - SP, 03559-090", tel: "(11) 27422-163" },
-              { nome: "Cozinha Do Filzao", end: "R. Dr. Rafael Parisi, 348 - Americanópolis", cidade: "São Paulo - SP, 04410-110", tel: "(11) 5917-1637" },
-              { nome: "Cozinha Escola Instituto Prac", end: "Av. Ipê Roxo, 282 - Parque Industrial", cidade: "São Paulo - SP, 08140-200", tel: "(11) 25614-688" },
-              { nome: "Cozinha Experimental Lia Esperança", end: "R. Caixa d'Água, 45 - Jardim Amaralina", cidade: "São Paulo – SP", tel: "(11) 99842-5187" },
-              { nome: "Cozinha Família Povo de Rua", end: "R. Vila Caiz, 5 - Vila Nova das Belezas", cidade: "São Paulo - SP, 05777-170", tel: "(11) 95422-8373" }
-            ].map((unidade, idx) => (
-              <UnidadeItem key={idx} {...unidade} />
+            {colunaEsquerda.map((unidade) => (
+              <UnidadeItem key={unidade.id} {...unidade} />
             ))}
           </div>
 
-          {/* ➡️ COLUNA DA DIREITA (12 ITENS) */}
+          {/* ➡️ COLUNA DA DIREITA */}
           <div className="flex flex-col gap-10">
-            {[
-              { nome: "Cozinha Fé Obras", end: "R. Balbina Blumer Hoffman, 445 - Parque Virgilio Viel", cidade: "Sumaré - SP, 13175-614", tel: "(19) 98828-0847" },
-              { nome: "Dona Lulu", end: "Av Cláudio da Costa, 60 - Jardim Aurora Guaianases", cidade: "São Paulo - SP, 08431-160", tel: "(11) 9866-8741" },
-              { nome: "Esperança", end: "R. Miguel Ferreira de Melo, 615 - Jardim Santo Andre", cidade: "São Paulo - SP, 08390-000", tel: "(11) 94040-764" },
-              { nome: "Fiel do Bem", end: "Rua Manuel Guilherme dos reis, 480 - Parque Grajau", cidade: "São Paulo - SP", tel: "(11) 96104-8998" },
-              { nome: "Grupo Ação Solidária", end: "R. Goiás, 768 - Campos Elísios", cidade: "Ribeirão Preto - SP, 14080-260", tel: "(16) 91564-826" },
-              { nome: "Instituto Comunitário Divas em Ação", end: "R. José Giordano, 411 - Parque Paineiras", cidade: "São Paulo - SP, 03694-010", tel: "(11) 9169-1236" },
-              { nome: "Irv", end: "R. Soror Maria Celeste, 140 - Parque Sao Luis", cidade: "São Paulo - SP, 02842-070", tel: "(11) 99314-5525" },
-              { nome: "Luz do Saber", end: "R. Gregório Bogossian, 16 - Conj. Hab. Sitio Conceicao", cidade: "São Paulo - SP, 08473-174", tel: "(11) 98300-8999" },
-              { nome: "Multiplicando os Alimentos", end: "Rua São José Bento Cottolengo, 90 - Jardim das Imbuias", cidade: "São Paulo - SP, 04829-460", tel: "(11) 9772-3584" },
-              { nome: "Projeto Alimenta para o corpo", end: "R. Rio Grande do Sul, 354 - Jardim do Algarve", cidade: "Itaquaquecetuba - SP, 08572-700", tel: "(11) 99234-9026" },
-              { nome: "Projeto Em Nome da Fé", end: "R. Maria Silvina Tavares, 403 - Morro do índio", cidade: "São Paulo - SP, 05873-270", tel: "(11) 94016-3241" },
-              { nome: "Projeto Suprir", end: "R. Mucugê, 400 - Jardim Maracana", cidade: "São Paulo - SP, 02839-060", tel: "(11) 96668-7563" }
-            ].map((unidade, idx) => (
-              <UnidadeItem key={idx} {...unidade} />
+            {colunaDireita.map((unidade) => (
+              <UnidadeItem key={unidade.id} {...unidade} />
             ))}
           </div>  
 
