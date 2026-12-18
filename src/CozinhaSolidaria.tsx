@@ -485,72 +485,98 @@ const CozinhaSolidaria: React.FC = () => {
               {/* 📊 SUB-BLOCO: EQUIPE DE TRABALHO DA ENTIDADE GESTORA */}
               <div className="pt-4 space-y-1.5">
                 <p className="text-base font-bold text-[#0159A1] ml-6">
-                  Equipe de Trabalho da Entidade Gestora
+                  Remuneração da Equipe de Trabalho Prevista para os Respectivos Exercícios (Inciso VI)
                 </p>
 
                 {/* 📊 TABELA DE EQUIPE E REMUNERAÇÃO */}
                 <div className="overflow-x-auto rounded-xl border border-blue-200 shadow-sm mx-6">
                   <table className="w-full text-left border-collapse text-base">
                     <thead>
-                      <tr style={{ backgroundColor: '#0159A1', color: '#ffffff' }}>
-                        <th className="py-3 px-4 font-bold">Tipo de Profissional</th>
-                        <th className="py-3 px-4 font-bold text-right">Valor da Remuneração</th>
+                      <tr style={{ backgroundColor: '#0159A1', color: '#ffffff' }} className="divide-x divide-blue-200">
+                        <th className="py-3 px-4 font-bold">Cargo Função</th>
+                        <th className="py-3 px-4 font-bold text-right whitespace-nowrap">Valor Previsto 2025</th>
+                        <th className="py-3 px-4 font-bold text-right whitespace-nowrap">Valor Previsto 2026</th>
+                        <th className="py-3 px-4 font-bold text-right whitespace-nowrap">Valor Total</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-blue-100 text-gray-700">
                       <tr className="odd:bg-white even:bg-blue-50/70">
-                        <td className="py-2.5 px-4">Analista Administrativo</td>
+                        <td className="py-2.5 px-4 border-r border-blue-200">Analista Administrativo</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 31.000,00</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 24.800,00</td>
                         <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 55.800,00</td>
                       </tr>
                       <tr className="odd:bg-white even:bg-blue-50/70">
-                        <td className="py-2.5 px-4">Analista de Comunicação</td>
+                        <td className="py-2.5 px-4 border-r border-blue-200">Analista de Comunicação</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 32.500,00</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 26.000,00</td>
                         <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 58.500,00</td>
                       </tr>
                       <tr className="odd:bg-white even:bg-blue-50/70">
-                        <td className="py-2.5 px-4">Articulador Social I</td>
+                        <td className="py-2.5 px-4 border-r border-blue-200">Articulador Social I</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 31.000,00</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 24.800,00</td>
                         <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 55.800,00</td>
                       </tr>
                       <tr className="odd:bg-white even:bg-blue-50/70">
-                        <td className="py-2.5 px-4">Articulador Social II</td>
+                        <td className="py-2.5 px-4 border-r border-blue-200">Articulador Social II</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 27.900,00</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 24.800,00</td>
                         <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 52.700,00</td>
                       </tr>
                       <tr className="odd:bg-white even:bg-blue-50/70">
-                        <td className="py-2.5 px-4">Articulador Social III</td>
+                        <td className="py-2.5 px-4 border-r border-blue-200">Articulador Social III</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 9.300,00</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 24.800,00</td>
                         <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 34.100,00</td>
                       </tr>
                       <tr className="odd:bg-white even:bg-blue-50/70">
-                        <td className="py-2.5 px-4">Assessoria Contábil para Assistência Jurídica</td>
+                        <td className="py-2.5 px-4 border-r border-blue-200">Assessoria Contábil / PJ to Assistência Jurídica</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 6.000,00</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 12.000,00</td>
                         <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 18.000,00</td>
                       </tr>
                       <tr className="odd:bg-white even:bg-blue-50/70">
-                        <td className="py-2.5 px-4">Assessoria de Comunicação do Projeto para Design Gráfico</td>
+                        <td className="py-2.5 px-4 border-r border-blue-200">Assessoria de Comunicação do Projeto / PJ (to) Design Gráfico</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 15.700,00</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 16.800,00</td>
                         <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 32.500,00</td>
                       </tr>
                       <tr className="odd:bg-white even:bg-blue-50/70">
-                        <td className="py-2.5 px-4">Auxiliar Serviços Gerais</td>
+                        <td className="py-2.5 px-4 border-r border-blue-200">Auxiliar Serviços Gerais</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 8.250,00</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 13.200,00</td>
                         <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 21.450,00</td>
                       </tr>
                       <tr className="odd:bg-white even:bg-blue-50/70">
-                        <td className="py-2.5 px-4">Coordenador Executivo</td>
+                        <td className="py-2.5 px-4 border-r border-blue-200">Coordenador Executivo</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 31.500,00</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 36.000,00</td>
                         <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 67.500,00</td>
                       </tr>
                       <tr className="odd:bg-white even:bg-blue-50/70">
-                        <td className="py-2.5 px-4">Coordenador Pedagógico</td>
-                        <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 17.500,00</td>
+                        <td className="py-2.5 px-4 border-r border-blue-200">Coordenador Pedagógico</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 19.250,00</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 0,00</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 19.250,00</td>
                       </tr>
                       <tr className="odd:bg-white even:bg-blue-50/70">
-                        <td className="py-2.5 px-4">Oficineiros</td>
+                        <td className="py-2.5 px-4 border-r border-blue-200">Oficineiros</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 4.000,00</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 16.000,00</td>
                         <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 20.000,00</td>
                       </tr>
                       <tr className="odd:bg-white even:bg-blue-50/70">
-                        <td className="py-2.5 px-4">Técnico em Nutrição</td>
+                        <td className="py-2.5 px-4 border-r border-blue-200">Técnico em Nutrição</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 10.500,00</td>
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap border-r border-blue-200">R$ 28.000,00</td>
                         <td className="py-2.5 px-4 text-right whitespace-nowrap">R$ 38.500,00</td>
                       </tr>
                     </tbody>
                     <tfoot className="font-bold">
                       <tr style={{ backgroundColor: '#1164a8', color: '#ffffff' }}>
-                        <td className="py-3 px-4">Total da Remuneração</td>
-                        <td className="py-3 px-4 text-right whitespace-nowrap">R$ 472.350,00</td>
+                        <td className="py-3 px-4 border-r border-blue-200" colSpan={3}>TOTAL</td>
+                        <td className="py-3 px-4 text-right whitespace-nowrap">R$ 474.100,00</td>
                       </tr>
                     </tfoot>
                   </table>
