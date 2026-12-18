@@ -33,7 +33,6 @@ import img_10_site from './assets/images/image_10_site_rede_cozinha.webp';
 import img_1_site from './assets/images/image_1_site_capa_centro_qualificacao.webp';
 import img_3_site from './assets/images/image_3_site_capa_cozinha_escola.webp';
 import img_34_site from './assets/images/image_34_site_logo_cozinha_solidaria_nacional.webp';
-import img_37_site from './assets/images/image_37_site_cozinha_solidaria.webp';
 import img_38_site from './assets/images/image_38_site_madalena.webp';
 import img_39_site from './assets/images/image_39_site_sao_mateus.webp';
 import img_40_site from './assets/images/image_40_site_heliopolis.webp';
@@ -54,7 +53,6 @@ import { GiScales } from "react-icons/gi";       // Valores
 // 7. Página do button DoeAgora
 import { useNavigate, Routes, Route } from 'react-router-dom'; // Adicione Routes e Route aqui
 import DoeAgora from './DoeAgora'; // 👈 Chamando o seu arquivo
-import CozinhaSolidariaNacional from './CozinhaSolidariaNacional';
 import CozinhaSolidaria from './CozinhaSolidaria';
 import RedeCozinhaEscola from './RedeCozinhaEscola';
 
@@ -205,8 +203,8 @@ useEffect(() => {
   const y = useMotionValue(0);
 
   // Aqui criamos o mouseX e mouseY que o botão vai ler
-  const mouseX = useSpring(x, { stiffness: 300, damping: 20 });
-  const mouseY = useSpring(y, { stiffness: 300, damping: 20 });
+  const mouseX = useSpring(x, { stiffness: 250, damping: 40 });
+  const mouseY = useSpring(y, { stiffness: 250, damping: 40 });
 
   // 3. A FUNÇÃO handleMouseMove (Também antes do return)
   const handleMouseMove = (e: React.MouseEvent) => {
@@ -215,8 +213,8 @@ useEffect(() => {
     const centerY = rect.top + rect.height / 2;
     
     // Aumentamos para o movimento ser mais visível no site
-    x.set(e.clientX - centerX); // Ex.: * 0.4); // O 0.4 dá uma amplitude maior
-    y.set(e.clientY - centerY); // Ex.: * 0.4);
+    x.set((e.clientX - centerX)* 0.95); // Ex.: * 0.4); // O 0.4 dá uma amplitude maior
+    y.set((e.clientY - centerY)* 0.95); // Ex.: * 0.4);
   };
 
   const handleMouseLeave = () => {
@@ -281,7 +279,7 @@ useEffect(() => {
     <Routes>
       {/* 🏠 ROTA 1: O SITE COMPLETO (HOME) */}
       <Route path="/" element={
-        <div id="início" className="min-h-screen bg-white relative">
+        <div id="início" className="min-h-screen bg-[#f2f7fc] relative">
 
           {/* 🧊 BLOCO TRAVADO*/}
           <div className="fixed top-0 left-0 z-[100] w-full shadow-xl">
@@ -353,7 +351,7 @@ useEffect(() => {
               {/* ⚪ SEÇÃO 2.0: HEADER BRANCO (Assinatura de Marca) 
                   Responsável por: Navegação estrutural e Logotipo principal.
                   Nota: 'sticky top-0' mantém o menu fixo no topo ao rolar a página. */}
-              <header className="bg-white py-0.5 border-b border-gray-100 w-full sticky top-0 z-50">
+              <header className="bg-[#f2f7fc] py-0.5 border-b border-blue-200/50 w-full sticky top-0 z-50">
                 <div className="max-w-5xl mx-auto px-0.5 flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-6">
                   
                   {/* 🖼️ Logo 2.1: Lado Esquerdo: Logo + MOVER 'animate-spin-slow sem brilho - h-16 md:h-20 '*/}
@@ -399,7 +397,7 @@ useEffect(() => {
 
               {/* 🟦 SEÇÃO 3.0 FAIXA AZUL DO MENU (Navegação Isolada) */}
               <section 
-                className="relative w-full py-2 shadow2x1 sticky top-0 z-50" 
+                className="relative w-full py-2 shadow-2xl sticky top-0 z-50" 
                 style={{ 
                   backgroundColor: '#1e428a',
                   borderBottom: '1px solid rgba(255,255,255,0.1)'
@@ -408,118 +406,89 @@ useEffect(() => {
 
                   {/* 3.1 Menu com Links e o Botão 'DOAR' */}
                   <nav 
-                    className={`
+                    className="
                       flex flex-wrap justify-center items-center 
-                      gap-x-1.5 md:gap-x-10       /* 👈 Reduzimos o espaço horizontal para forçar o botão a subir */
-                      gap-y-3 md:gap-y-3         /* 👈 DIMINUI O ESPAÇO ENTRE AS LINHAS (Caso ainda quebre em telas menores) */
+                      gap-x-3 md:gap-x-10 
+                      gap-y-3 md:gap-y-3 
                       font-bold uppercase 
-                      text-[16px]    /* 👈 Ajustamos o tamanho da fonte para a MoverReservada caber linda */
-                      leading-none               /* 👈 Remove a folga vertical padrão do texto */
-                    `}>
+                      text-[18px] 
+                      leading-none
+                    "
+                    style={{ fontFamily: '"Roboto", sans-serif' }}
+                  >
                     <a 
                       href="#início" 
                       className="text-white hover:brightness-125 transition-all"
-                      style={{
-                        fontFamily: "'MoverReservada', serif", 
-                        color: 'white', 
-                        textDecoration: 'none' 
-                      }}
-                      >
-                        Inicio
-                      </a>
+                      style={{ color: 'white', textDecoration: 'none' }}
+                    >
+                      Início
+                    </a>
                     <a 
                       href="#sobre-nos" 
                       className="text-white hover:brightness-125 transition-all"
-                      style={{
-                        fontFamily: "'MoverReservada', serif", 
-                        color: 'white', 
-                        textDecoration: 'none',
-                        wordSpacing: '-8px' 
-                      }}
-                      >
-                        Sobre nos
-                      </a>
+                      style={{ color: 'white', textDecoration: 'none' }}
+                    >
+                      Sobre Nós
+                    </a>
                     <a 
                       href="#nossa essencia" 
                       className="text-white hover:brightness-125 transition-all"
-                      style={{
-                        fontFamily: "'MoverReservada', serif", 
-                        color: 'white', 
-                        textDecoration: 'none',
-                        wordSpacing: '-8px'  
-                      }}
-                      >
-                        Nossa Essência
-                      </a>     
+                      style={{ color: 'white', textDecoration: 'none' }}
+                    >
+                      Nossa Essência
+                    </a>     
                     <a
                       href="#projetos" 
                       className="text-white hover:brightness-125 transition-all"
-                      style={{
-                        fontFamily: "'MoverReservada', serif", 
-                        color: 'white', 
-                        textDecoration: 'none' 
-                      }}
-                      >
-                        Projetos
-                      </a>
-                      <a
+                      style={{ color: 'white', textDecoration: 'none' }}
+                    >
+                      Projetos
+                    </a>
+                    <a
                       href="#programas" 
                       className="text-white hover:brightness-125 transition-all"
-                      style={{
-                        fontFamily: "'MoverReservada', serif", 
-                        color: 'white', 
-                        textDecoration: 'none' 
-                      }}
-                      >
-                        Programas
-                      </a>
+                      style={{ color: 'white', textDecoration: 'none' }}
+                    >
+                      Programas
+                    </a>
                     <a 
                       href="#nosso trabalho" 
                       className="text-white hover:brightness-125 transition-all"
-                      style={{
-                        fontFamily: "'MoverReservada', serif", 
-                        color: 'white', 
-                        textDecoration: 'none',
-                        wordSpacing: '-8px'  
-                      }}
-                      >
-                        Nosso Trabalho
-                      </a>  
+                      style={{ color: 'white', textDecoration: 'none' }}
+                    >
+                      Nosso Trabalho
+                    </a>  
                     <a 
                       href="#contato" 
                       className="text-white hover:brightness-125 transition-all"
-                      style={{
-                        fontFamily: "'MoverReservada', serif", 
-                        color: 'white', 
-                        textDecoration: 'none' 
-                      }}
-                      >
-                        Contato
-                      </a>
+                      style={{ color: 'white', textDecoration: 'none' }}
+                    >
+                      Contato
+                    </a>
 
-                    {/* 3.2 🔴 Call to Action: Botão de Doação em destaque (Estilo Kabelo Rock - Oval) */}
+                    {/* 3.2 🔴 Call to Action: Botão de Doação em destaque */}
                     <motion.button
-                      onClick={() => navigate('/doeagora')} // 🚀 ISSO abre a nova página
+                      onClick={() => navigate('/doeagora')}
                       onMouseMove={handleMouseMove}
                       onMouseLeave={handleMouseLeave}
                       style={{ 
                         x: mouseX, 
                         y: mouseY,
+                        fontFamily: '"Roboto", sans-serif',
                         backgroundColor: '#ed1e24', 
                         color: 'white', 
-                        padding: '4px 16px', 
+                        padding: '6px 16px', 
                         borderRadius: '9999px',
                         border: 'none', 
                         fontWeight: '900', 
-                        fontSize: '16px',
+                        fontSize: '18px',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         textTransform: 'uppercase',
                         letterSpacing: '0.5px',
-                        boxShadow: '0 10px 15px -3px rgba(237, 30, 36, 0.3)',
-                        wordSpacing: '-8px' 
+                        boxShadow: '0 10px 15px -3px rgba(237, 30, 36, 0.3)'
                       }}
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.95 }}
@@ -533,7 +502,7 @@ useEffect(() => {
         </div>
                         
         {/* 🏁 CONTEÚDO PRINCIPAL DO SITE */}
-        <main id="content" className="site-main pt-[180px] md:pt-[160px]">
+        <main id="content" className="site-main pt-[195px] md:pt-[176px]">
           
           {/* Hero Section */}
           {/* 🚀 Hero Section com Carrossel 1 de Fundo (Ajustado Kabelo Rock) */}
@@ -1019,8 +988,8 @@ useEffect(() => {
                 {/* Card 1: Rede Cozinha Escola */}
                 <div 
                   onClick={() => navigate('/rede-cozinha-escola')}
-                  className="bg-white rounded-xl shadow-2xl overflow-hidden group border border-gray-100 md:col-span-2 md:w-1/2 md:mx-auto cursor-pointer"
-                >  
+                  className="bg-white rounded-xl shadow-2xl overflow-hidden group border border-gray-100 cursor-pointer"
+                >
                   <div className="h-auto md:h-80 overflow-hidden w-full">
                     {/* 🚀 Adicionado apenas o Swiper para rodar as imagens */}
                     <Swiper
@@ -1047,40 +1016,9 @@ useEffect(() => {
                   </div>
                 </div>
 
-                {/* Card 2: Cozinha Solidária */}
-                <div 
-                  onClick={() => navigate('/cozinha-solidaria')}
-                  className={`
-                    bg-white rounded-xl shadow-2xl overflow-hidden group 
-                    border border-gray-100 cursor-pointer
-                  `}
-                >
-                  <div className="h-64 md:h-80 overflow-hidden w-full">
-                    <img 
-                      src={img_37_site} 
-                      alt="Cozinha Solidária" 
-                      className={`
-                        w-full h-full object-cover object-bottom scale-[1.0] 
-                        group-hover:scale-[1.4] transition duration-500 origin-bottom
-                      `}
-                    />
-                  </div>
-                  <div className="p-4">
-                    <h3 
-                      className="text-xl font-bold mb-2" 
-                      style={{ color: '#0159A1' }}
-                    >
-                      Cozinha Solidária
-                    </h3>
-                    <p className="text-gray-600 text-sm">
-                      Combate à fome com dignidade e nutrição.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Card 3: Cozinha Solidária Nacional */}
+                {/* Card 2: Cozinha Solidária*/}
                 <div
-                  onClick={() => navigate('/cozinha-solidaria-nacional')}
+                  onClick={() => navigate('/cozinha-solidaria')}
                   className={`
                     bg-white rounded-xl shadow-2xl overflow-hidden group 
                     border border-gray-100 cursor-pointer
@@ -1100,10 +1038,18 @@ useEffect(() => {
                   </div>
                   <div className="p-4">
                     <h3 
-                      className="text-xl font-bold mb-2" 
+                      className="font-bold mb-2" 
                       style={{ color: '#0159A1' }}
                     >
-                      Cozinha Solidária Nacional
+                      {/* Linha 1: Tamanho individual de "Programa Nacional" */}
+                      <span className="block" style={{ fontSize: '16px', lineHeight: '1.2' }}>
+                        Programa Nacional
+                      </span>
+
+                      {/* Linha 2: Tamanho individual de "Cozinha Solidaria" + espaço entre elas (mt-1) */}
+                      <span className="block mt-1" style={{ fontSize: '20px', lineHeight: '1.2' }}>
+                        Cozinha Solidaria
+                      </span>
                     </h3>
                     <p className="text-gray-600 text-sm">
                       Combate à fome com dignidade e nutrição.
@@ -1186,7 +1132,7 @@ useEffect(() => {
           </section>
 
           {/* Contato 🎨 Seção CONTATO*/}
-          <section className="py-20 px-4 bg-white relative overflow-hidden">
+          <section className="py-20 px-4 bg-transparent relative overflow-hidden">
             {/* Container Principal com o Estilo Padronizado */}
             <div 
               className="max-w-6xl mx-auto rounded-3xl p-12 grid md:grid-cols-2 gap-12 relative z-10"
@@ -1298,29 +1244,8 @@ useEffect(() => {
           </section>
         </main>
 
-        {/* 6.0 WHATSAPP FLUTUANTE (ESTILO JOINCHAT + ANIMAÇÕES CSS) - POSIÇÃO FIXA COM RECUO */}
-        <a 
-          href="https://wa.me/5511996744126" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className="fixed right-5 flex items-center gap-3 z-[99999] group no-underline animate-[fadeInSlide_0.5s_ease]"
-          style={{ 
-            bottom: window.innerWidth < 768 ? '60px' : '20px' 
-          }}
-        >
-          {/* 6.1 Balão de Ajuda */}
-          <div className="bg-white text-[#333] py-2.5 px-4 rounded-[20px] shadow-lg text-sm font-medium transition-all duration-300 opacity-0 translate-x-5 group-hover:opacity-100 group-hover:translate-x-0 whitespace-nowrap hidden md:block border border-gray-100">
-            Podemos te ajudar?
-          </div>
-
-          {/* 6.2 Ícone Circular */}
-          <div className="bg-[#25d366] text-white w-[60px] h-[60px] rounded-full flex justify-center items-center shadow-xl transition-all duration-300 group-hover:bg-[#128c7e] group-hover:scale-110">
-            <FaWhatsapp size={35} />
-          </div>
-        </a>
-
         {/* 📦 SEÇÃO: MISSÃO + MAPA COM BORDAS DEGRADÊ (ESTILO KABELO ROCK) */}
-        <section id="contato" className="py-16 bg-gray-50 scroll-mt-26">
+        <section id="contato" className="py-16 bg-transparent scroll-mt-26">
           <div className="max-w-7xl mx-auto px-4">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch justify-items-center">
               
@@ -1698,53 +1623,59 @@ useEffect(() => {
           </div>
         </section>
 
+        {/* 💬 6.0 WHATSAPP FLUTUANTE (PARA NA LINHA PRETA DO RODAPÉ) */}
+              <div className="sticky bottom-[60px] md:bottom-5 z-[99999] pointer-events-none flex justify-end pr-5 -mt-20 mb-14">
+                <a 
+                  href="https://wa.me/5511996744126" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="pointer-events-auto flex items-center gap-3 group no-underline animate-[fadeInSlide_0.5s_ease]"
+                >
+                  {/* 6.1 Balão de Ajuda */}
+                  <div className="bg-white text-[#333] py-2.5 px-4 rounded-[20px] shadow-lg text-sm font-medium transition-all duration-300 opacity-0 translate-x-5 group-hover:opacity-100 group-hover:translate-x-0 whitespace-nowrap hidden md:block border border-gray-100">
+                    Podemos te ajudar?
+                  </div>
+        
+                  {/* 6.2 Ícone Circular */}
+                  <div className="bg-[#25d366] text-white w-[60px] h-[60px] rounded-full flex justify-center items-center shadow-xl transition-all duration-300 group-hover:bg-[#128c7e] group-hover:scale-110">
+                    <FaWhatsapp size={35} />
+                  </div>
+                </a>
+              </div>
+
         {/* 🏁 7.0 RODAPÉ */}
         <div className="w-full -mt-10 relative z-40">
-            <footer className="bg-black/90 backdrop-blur-sm py-2 border-t border-gray-900">
-                <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-2">
+          <footer className="bg-black/90 backdrop-blur-sm py-2 border-t border-gray-900">
+            <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-2">
+              
+              <img 
+                src={logo_mover_catavento} 
+                alt="Logo Footer" 
+                className="w-10 md:w-12 opacity-80" 
+              />
+
+              <div className="flex flex-col items-center text-center gap-1 leading-none">
+                <span
+                  className="font-bold text-gray-200 block" 
+                  style={{ 
+                    fontFamily: "'MoverReservada', sans-serif", 
+                    fontSize: '10px',
+                    letterSpacing: '1px'
+                  }}
+                >
+                  MOVER                  
+                </span>                         
+                <span className="text-gray-400 text-[10px] md:text-xs block">
+                  Movimento Organizacional Vencer, Educar e Realizar
+                </span>
                 
-                <img 
-                    src={logo_mover_catavento} 
-                    alt="Logo Footer" 
-                    className="w-10 md:w-12 opacity-80" 
-                />
+                <span className="text-gray-500 text-[9px] block mt-2 mb-0.5">
+                  © 2026 MOVER. Todos os direitos reservados.
+                </span>
+              </div>
 
-                    <div className="flex flex-col items-center text-center gap-1 leading-none">
-                        <span
-                          className="font-bold text-gray-200 text-sm block" 
-                          style={{ 
-                            fontFamily: "'MoverReservada', sans-serif", 
-                            fontSize: '10px',
-                            wordSpacing: '-8px'  
-                          }}
-                        >
-                        MOVER                  
-                        </span>                         
-                        <span className="text-gray-400 text-[10px] md:text-xs block"
-                        style={{ 
-                            fontFamily: "'MoverReservada', sans-serif", 
-                            fontSize: '10px',
-                            wordSpacing: '-8px'  
-                          }}
-                        >
-                            Movimento Organizacional Vencer, Educar e Realizar
-                        </span>
-                        
-                        <span 
-                          className="text-gray-500 text-[9px] block mt-2 mb-0.5"
-                          style={{ 
-                            fontFamily: "'MoverReservada', sans-serif", 
-                            fontSize: '9px',
-                            wordSpacing: '-6px'  
-                          }}
-                        >
-                        {/* 🚀 2. O '-mt-0.5' é uma margem negativa, ele puxa o texto para cima */}
-                         © 2026 MOVER. Todos os direitos reservados.
-                        </span>
-                    </div>
-
-                </div>
-            </footer>
+            </div>
+          </footer>
         </div>     
 
       </div> // 🏁 FECHA A SEÇÃO GERAL - Fecha o id="page"
@@ -1753,13 +1684,10 @@ useEffect(() => {
     {/* 💰 ROTA 2: DOE AGORA */}
     <Route path="/doeagora" element={<DoeAgora />} />
 
-    {/* 🍳 ROTA 3: COZINHA SOLIDÁRIA NACIONAL */}
-    <Route path="/cozinha-solidaria-nacional" element={<CozinhaSolidariaNacional />} />
-
-    {/* 🍳 ROTA 4: COZINHA SOLIDÁRIA */}
+    {/* 🍳 ROTA 3: COZINHA SOLIDÁRIA */}
     <Route path="/cozinha-solidaria" element={<CozinhaSolidaria />} />
 
-    {/* 🍳 ROTA 5: REDE COZINHA ESCOLA */}
+    {/* 🍳 ROTA 4: REDE COZINHA ESCOLA */}
     <Route path="/rede-cozinha-escola" element={<RedeCozinhaEscola />} />
 
 </Routes>
