@@ -409,6 +409,33 @@ const CozinhaSolidaria: React.FC = () => {
                   </a>
                 </div>
 
+                {/* 📄 TERMO DE COLABORAÇÃO COM ÍCONE DO PDF */}
+                <div className="flex items-center gap-2">
+                  <p className="text-base text-gray-700 m-0">
+                    <a 
+                      href="/arquivos/Termo_Colaboracao_968936.pdf"
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="hover:underline cursor-pointer"
+                      title="Visualizar PDF do Termo de Colaboração"
+                    >
+                      <strong>Termo de Colaboração Nº 968936/2024</strong>
+                    </a>
+                  </p>
+                  <a 
+                    href="/arquivos/Termo_Colaboracao_968936.pdf"
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex"
+                    title="Visualizar PDF do Termo de Colaboração"
+                  >
+                    <FaFilePdf 
+                      size={20} 
+                      className="text-red-500 hover:text-red-600 cursor-pointer drop-shadow-sm transition-colors duration-200" 
+                    />
+                  </a>
+                </div>
+
                 {/* 📄 EXTRATO DE TERMO DE ADITIVO COM ÍCONE DO PDF */}
                 <div className="flex items-center gap-2">
                   <p className="text-base text-gray-700 m-0">
